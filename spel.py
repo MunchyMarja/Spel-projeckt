@@ -28,27 +28,46 @@ spelare = {
 
 
 def valj_planet():
+    valda_planeter = []
+
+    while len(valda_planeter) < 3:
+        kvarvarande = []
+
+        if "A" not in valda_planeter:
+            kvarvarande.append("[A]: Isplaneten")
+        if "B" not in valda_planeter:
+            kvarvarande.append("[B]: Stenplaneten")
+        if "C" not in valda_planeter:
+            kvarvarande.append("[C]: Eldplaneten")
+
     svar = input("Välj A, B, eller C: ").upper()
-    if svar == "A":
+    if svar == "A" and "A" not in valda_planeter:
+        valda_planeter.append("A")
         isplanet(spelare)
         print(spelare["namn"])
 
-    elif svar == "B":
+    elif svar == "B" and "B" not in valda_planeter:
+        valda_planeter.append("B")
         stenplanet()
 
-    elif svar == "C":
+    elif svar == "C" and "C" not in valda_planeter:
+        valda_planeter.append("C")
         eldplanet()
 
     else: 
         print("Ogilltigt val, försök igen!")
 
+print("Du har besökt alla planeter! Nu är det helvetesplaneten kvar...")
+
 def helvetesplanet():
-        print("Det här är inte okej. Du skickas till helvetet.")
+     print("Här på helvetesplaneten finns bossen, hoppas du är redo...")
+
+
 
     
-modul_demo.print_slow("Du måste göra ett val. Det finns inga bra eller dåliga val, bara konsekvenser. Vilken planet vill du börja på?")
-print("[A]: Isplaneten" \
-" [B]: Stenplaneten" \
-" [C]: Eldplaneten")   
-
+    modul_demo.print_slow("Du måste göra ett val. Det finns inga bra eller dåliga val, bara konsekvenser. Vilken planet vill du börja på?")
+    print(" ".join(kvarvarande))
+    print("[A]: Isplaneten" \
+    " [B]: Stenplaneten" \
+    " [C]: Eldplaneten")   
 valj_planet()
