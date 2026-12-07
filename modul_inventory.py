@@ -33,3 +33,5 @@ def lagg_till_vapen(namn, styrka, inventory, max_vapen):
         else: 
             print("Ogilltigt svar du behåller dina nuvarande vapen.")
             return False 
+
+#qwerty

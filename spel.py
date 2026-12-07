@@ -1,5 +1,5 @@
 #STORYLINE...
-from modul_planet import 
+from modul_planet import *
 import modul_demo 
 from modul_inventory import lagg_till_vapen
 inventory = []
