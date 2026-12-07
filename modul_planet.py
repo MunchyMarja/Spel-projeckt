@@ -181,4 +181,4 @@ def eldplanet(spelare, max_vapen, visa_stats):
 
     print("Du besegrade eld monstrerna!")
     print("Du behövde slå", slag, "gånger.")
-    #qwr
+    #qwe
