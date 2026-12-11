@@ -1,14 +1,9 @@
 
-from spel import visa_stats
 from modul_inventory import lagg_till_vapen
 max_vapen = 3
 
 
-
-from modul_inventory import lagg_till_vapen
-
-
-def isplanet(spelare, max_vapen, visa_stats):
+def isplanet(spelare, max_vapen, visa_stats, fraga_stats):
     print("Du anländer på en isig planet.")
 
     svar = input("Du hittar en fryst kista, vill du öppna den? [ja/nej]: ").lower()
@@ -56,11 +51,6 @@ def isplanet(spelare, max_vapen, visa_stats):
             print("Du attackerar ismonstret!")
             print("Monstrets HP:", monster_hp)
 
-            svar_stats = input("Vill du se dina stats? [ja/nej]: ").lower()
-
-            if svar_stats == "ja":
-                visa_stats()
-
         else:
             print("Du måste besegra ismonstret för att gå vidare!")
 
@@ -69,7 +59,7 @@ def isplanet(spelare, max_vapen, visa_stats):
 
 
             
-def stenplanet(spelare, max_vapen, visa_stats):
+def stenplanet(spelare, max_vapen, visa_stats, fraga_stats):
     print("Du anländer till stenplaneten.")
 
     svar = input("Du hittar en stenkista, vill du öppna den? [ja/nej]: ").lower()
@@ -116,11 +106,6 @@ def stenplanet(spelare, max_vapen, visa_stats):
             print("Du attackerar stenmonstret!")
             print("Monstrets HP:", monster_hp)
 
-            svar_stats = input("Vill du se dina stats? [ja/nej]: ").lower()
-
-            if svar_stats == "ja":
-                visa_stats()
-
         else:
             print("Du måste besegra stenmonstret för att gå vidare!")
 
@@ -128,39 +113,42 @@ def stenplanet(spelare, max_vapen, visa_stats):
     print("Du behövde slå", slag, "gånger.")
 
         
-def eldplanet(spelare, max_vapen, visa_stats):
+def eldplanet(spelare, max_vapen, visa_stats, fraga_stats):
     print("Du anländer på en varm och brinnande planet. Akta dig för lavan.")
     print("En vulkan får utbrott och flera hundra lava fnuttar flyger ut. De tar form.")
 
     print("Lavafigurerna närmar sig. Det ligger ett vapen på marken.")
-    svar_eld = input("Vill du ta upp vapnet eller använda isvapen? [ja/nej]").lower()
+    svar_eld = input("Vill du ta upp vapnet? [ja/nej]").lower()
+
+    if svar_eld == "ja":
+    print("Du väljer att ta upp det nya vapnet!")
+
+    fick_vapnet = lagg_till_vapen(
+        "Eldvapen", 50, spelare["inventory"], max_vapen
+    )
     
-    if svar_eld == "ja" or svar_eld == "Ja":
-        print("du använder ditt isvapen. Den ger mer danage.")
-        damage = 60
-
-        lagg_till_vapen("isvapen", 60, spelare["inventory"], max_vapen)
-        spelare["har_isvapen"] = True
-        
-        # inventory.append("Isvapen")
-
-    elif svar_eld == "nej" or svar_eld == "Nej":
-        print("Du väljer att ta upp det nya vapnet som ger mindre damage.")
-        damage = 50
-
+    elif svar_eld == "nej":
+    print("Du väljer att behålla ditt nuvarande vapen.")
+    
     else:
-        print("Ojdå det där var inte så bra. Testa igen")
-        return 
+    print("Ogiltigt svar!")
+    return
+
+    svar_stats = input("Vill du se dina stats? [ja/nej]: ").lower()
+
+    if svar_stats == "ja":
+        visa_stats()
 
     print("Eld mostrerna attackerar, gör dig beredd!")
 
     monster_hp = 200
     slag = 0
 
-    if spelare["har_isvapen"]:
-        damage = 60
+   if spelare["inventory"]:
+    damage = max(vapen[1] for vapen in spelare["inventory"])
+    
     else:
-        damage = 50
+    damage = 25
         
     while monster_hp > 0:
         svar = input("Vill du slåss mot monstrerna? [ja/nej]").lower()
